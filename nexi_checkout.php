@@ -126,7 +126,10 @@ class Nexi_Checkout extends PaymentModule
         /** @var AppScriptTagsRenderer $renderer */
         $renderer = SymfonyContainer::getInstance()->get(AppScriptTagsRenderer::class);
 
-        return $renderer->render($this->getPathUri(), $this->context->controller->controller_name);
+        return $renderer->render(
+            $this->getPathUri(),
+            (string) $this->context->controller->controller_name
+        );
     }
 
     public function hookActionOrderGridDefinitionModifier(array $params): void
@@ -178,6 +181,10 @@ class Nexi_Checkout extends PaymentModule
         /** @var ActionListMailThemesHandler $hook */
         $hook = $this->get(ActionListMailThemesHandler::class);
 
+        if (!$hook) {
+            return;
+        }
+
         $hook->handle($params, $this->name);
     }
 
@@ -190,6 +197,10 @@ class Nexi_Checkout extends PaymentModule
     {
         /** @var ActionEmailSendBeforeHandler $hook */
         $hook = $this->get(ActionEmailSendBeforeHandler::class);
+
+        if (!$hook) {
+            return;
+        }
 
         $hook->handle($params, $this->name);
     }
