@@ -9,6 +9,9 @@
 |Github | https://github.com/Nets-eCom/prestashop-easy-checkout
 
 ## CHANGELOG
+### Version 2.3.3 - Released 2026-11-30
+- fix: small fixes. check object exist
+
 ### Version 2.3.2 - Released 2026-11-12
 - chore: bump frontend dependencies to fix security vulnerabilities
 
